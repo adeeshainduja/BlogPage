@@ -1,0 +1,547 @@
+/**
+ * ========================================================
+ * STONE & CHALK - CLIENT INTERACTION SCRIPT
+ * Vanilla JavaScript implementation for Homepage
+ * ========================================================
+ */
+
+// ========================================================
+// IMAGE PATHS & CENTRALIZED CONFIGURATION OBJECT
+// Keep image paths easy to edit:
+// assets/images/hero/startup.png
+// assets/images/hero/scaleup.png
+// assets/images/hero/corporate.png
+// assets/images/hero/government.png
+// ========================================================
+const siteImages = {
+  // Hero section image paths
+  hero: {
+    startup: "assets/images/hero/startup.png",
+    scaleup: "assets/images/hero/scaleup.png",
+    corporate: "assets/images/hero/corporate.png",
+    government: "assets/images/hero/government.png",
+    startups: "assets/images/hero/startup.png",
+    scaleups: "assets/images/hero/scaleup.png",
+    corporates: "assets/images/hero/corporate.png",
+    bgGrain: "assets/images/hero/bg-grain.png"
+  },
+  sections: {
+    videoBorder: "assets/images/sections/video-border.svg",
+    textureFade: "assets/images/sections/texture-fade.webp",
+    residentPaul: "assets/images/sections/resident-paul.webp",
+    drawingPeople: "assets/images/sections/drawing-people.svg",
+    residentAnna: "assets/images/sections/resident-anna.webp",
+    drawingSatelite: "assets/images/sections/drawing-satelite.svg",
+    pinkBg: "assets/images/sections/pink-bg.jpg",
+    cyanBg: "assets/images/sections/cyan-bg.jpg",
+    wwpBg: "assets/images/sections/wwp-bg.jpg",
+    lankyArrow: "assets/images/sections/lanky-arrow.svg",
+    borderButtonWwp: "assets/images/sections/border-button-wwp.svg",
+    bgButtonWwp: "assets/images/sections/bg-button-wwp.svg"
+  },
+  services: {
+    residency: "assets/images/sections/services-residency.jpg",
+    investment: "assets/images/sections/services-investment.jpg",
+    mentorship: "assets/images/sections/services-mentorship.jpg",
+    events: "assets/images/sections/services-events.jpg",
+    cyber: "assets/images/sections/services-cyber.jpg"
+  },
+  whereWePlay: {
+    fintech: "assets/images/cards/play-fintech.jpg",
+    ai: "assets/images/cards/play-ai.jpg",
+    space: "assets/images/cards/play-space.jpg",
+    quantum: "assets/images/cards/play-quantum.jpg",
+    proptech: "assets/images/cards/play-proptech.jpg",
+    cybersecurity: "assets/images/cards/play-cybersecurity.jpg",
+    climatetech: "assets/images/cards/play-climatetech.jpg",
+    web3: "assets/images/cards/play-web3.jpg",
+    agtech: "assets/images/cards/play-agtech.jpg",
+    healthtech: "assets/images/cards/play-healthtech.jpg",
+    defencetech: "assets/images/cards/play-defencetech.jpg",
+    arvr: "assets/images/cards/play-arvr.jpg"
+  },
+  articles: {
+    arlula: "assets/images/cards/article-arlula.jpg",
+    ebottli: "assets/images/cards/article-ebottli.jpg",
+    littlepay: "assets/images/cards/article-littlepay.jpg",
+    ioenergy: "assets/images/cards/article-ioenergy.jpg",
+    marketGap: "assets/images/cards/article-market-gap.jpg",
+    payingCustomers: "assets/images/cards/article-paying-customers.jpg",
+    bgPurple: "assets/images/cards/news-bg-purple.jpg",
+    bgYellow: "assets/images/cards/news-bg-yellow.jpg",
+    bgPink: "assets/images/cards/news-bg-pink.jpg",
+    bgBlue: "assets/images/cards/news-bg-blue.jpg",
+    bgDarkblue: "assets/images/cards/news-bg-darkblue.jpg",
+    bgGreen: "assets/images/cards/news-bg-green.jpg"
+  },
+  logos: {
+    main: "assets/images/logos/logo.svg",
+    white: "assets/images/logos/logo-white.svg"
+  },
+  icons: {
+    statHubs: "assets/images/icons/stat-hubs.svg",
+    statCommunity: "assets/images/icons/stat-community.svg",
+    statCapital: "assets/images/icons/stat-capital.svg",
+    statExports: "assets/images/icons/stat-exports.svg",
+    chalkbutton: "assets/images/icons/chalkbutton.svg",
+    chalkbuttonBlue: "assets/images/icons/chalkbutton-blue.svg",
+    arrowUp: "assets/images/icons/arrow-up.svg",
+    arrowDown: "assets/images/icons/arrow-down.svg",
+    drawingInput: "assets/images/icons/drawing-input.svg",
+    menuPerson: "assets/images/icons/menu-person.webp",
+    underline: "assets/images/icons/underline.svg"
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  // ========================================================
+  // 2. TOP HEADER NAVIGATION (ACTIVE STATE & MOBILE TOGGLE)
+  // ========================================================
+  const mobileToggle = document.getElementById('mobile-nav-toggle');
+  const primaryNav = document.getElementById('primary-nav');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  // Mobile menu toggle
+  if (mobileToggle && primaryNav) {
+    const toggleNav = () => {
+      const isOpen = primaryNav.classList.toggle('is-open');
+      mobileToggle.setAttribute('aria-expanded', String(isOpen));
+    };
+
+    mobileToggle.addEventListener('click', toggleNav);
+
+    // Close when clicking nav link
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (primaryNav.classList.contains('is-open')) {
+          primaryNav.classList.remove('is-open');
+          mobileToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && primaryNav.classList.contains('is-open')) {
+        primaryNav.classList.remove('is-open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // Active Section Highlighting on Scroll
+  const pageSections = document.querySelectorAll('section[id]');
+  if (navLinks.length > 0 && pageSections.length > 0) {
+    const updateActiveNav = () => {
+      const scrollPos = window.scrollY + 100;
+      pageSections.forEach(section => {
+        const top = section.offsetTop;
+        const height = section.offsetHeight;
+        const id = section.getAttribute('id');
+        if (scrollPos >= top && scrollPos < top + height) {
+          navLinks.forEach(link => {
+            if (link.getAttribute('href') === `#${id}`) {
+              link.classList.add('active');
+            } else {
+              link.classList.remove('active');
+            }
+          });
+        }
+      });
+    };
+
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
+  }
+
+  // ========================================================
+  // HERO SECTION: ROTATING AUDIENCE SLIDER & CONTROLS
+  // ========================================================
+  if (!window.__heroSliderInitialized) {
+    const heroWords = document.querySelectorAll('#hero-rotating-word .hero-word, #hero-rotating-word .rotating-word');
+    const heroCards = document.querySelectorAll('#hero-image-stage .hero-image-card, .hero-image-stage .hero-image-card');
+    const heroPrevBtn = document.getElementById('hero-prev-btn');
+    const heroNextBtn = document.getElementById('hero-next-btn');
+    const heroCtaBtn = document.getElementById('hero-cta-btn');
+
+    let currentHeroIndex = 0;
+    const totalHeroSlides = heroWords.length;
+    let heroTimer = null;
+
+    // Rotating audience data
+    const heroLabels = [
+      { title: 'Startups', cta: 'Learn more' },
+      { title: 'Scaleups', cta: 'Learn more' },
+      { title: 'Corporates', cta: 'Learn more' },
+      { title: 'Government', cta: 'Learn more' }
+    ];
+
+    function updateHeroArrows(direction) {
+      if (!heroPrevBtn || !heroNextBtn) return;
+      if (direction === 'up' || direction === 'prev') {
+        heroPrevBtn.classList.add('active-arrow');
+        heroNextBtn.classList.remove('active-arrow');
+      } else {
+        heroNextBtn.classList.add('active-arrow');
+        heroPrevBtn.classList.remove('active-arrow');
+      }
+    }
+
+    function showHeroSlide(index, direction = 'next') {
+      if (index === currentHeroIndex && heroWords[index].classList.contains('active')) return;
+
+      updateHeroArrows(direction);
+
+      // Previous active elements
+      heroWords.forEach((word, i) => {
+        if (i === currentHeroIndex) {
+          word.classList.remove('active');
+          word.classList.add('exit-up');
+        } else {
+          word.classList.remove('active', 'exit-up');
+        }
+      });
+
+      heroCards.forEach((card, i) => {
+        card.classList.toggle('active', i === index);
+      });
+
+      // Animate in target word
+      setTimeout(() => {
+        heroWords.forEach((word, i) => {
+          if (i === index) {
+            word.classList.remove('exit-up');
+            word.classList.add('active');
+          } else {
+            word.classList.remove('exit-up');
+          }
+        });
+      }, 50);
+
+      currentHeroIndex = index;
+
+      if (heroCtaBtn && heroLabels[index]) {
+        heroCtaBtn.setAttribute('aria-label', `Learn more about ${heroLabels[index].title}`);
+      }
+    }
+
+    function nextHero() {
+      const nextIdx = (currentHeroIndex + 1) % totalHeroSlides;
+      showHeroSlide(nextIdx, 'next');
+    }
+
+    function prevHero() {
+      const prevIdx = (currentHeroIndex - 1 + totalHeroSlides) % totalHeroSlides;
+      showHeroSlide(prevIdx, 'prev');
+    }
+
+    if (heroNextBtn) heroNextBtn.addEventListener('click', () => { resetHeroTimer(); nextHero(); });
+    if (heroPrevBtn) heroPrevBtn.addEventListener('click', () => { resetHeroTimer(); prevHero(); });
+
+    function startHeroTimer() {
+      heroTimer = setInterval(nextHero, 5000);
+    }
+
+    function resetHeroTimer() {
+      if (heroTimer) clearInterval(heroTimer);
+      startHeroTimer();
+    }
+
+    startHeroTimer();
+
+    // Pause on hover
+    const heroSection = document.getElementById('hero');
+    if (heroSection) {
+      heroSection.addEventListener('mouseenter', () => clearInterval(heroTimer));
+      heroSection.addEventListener('mouseleave', () => resetHeroTimer());
+    }
+  }
+
+  // ========================================================
+  // 4. SECTION 2: VIDEO PANEL INTERACTION
+  // ========================================================
+  const videoToggleBtn = document.getElementById('video-play-toggle');
+  const communityVideo = document.getElementById('community-loop-video');
+
+  if (videoToggleBtn && communityVideo) {
+    const handleVideoToggle = () => {
+      if (communityVideo.paused) {
+        communityVideo.play();
+        videoToggleBtn.classList.add('playing');
+      } else {
+        communityVideo.pause();
+        videoToggleBtn.classList.remove('playing');
+      }
+    };
+
+    videoToggleBtn.addEventListener('click', handleVideoToggle);
+    videoToggleBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleVideoToggle();
+      }
+    });
+
+    // Check initial state
+    if (!communityVideo.paused) {
+      videoToggleBtn.classList.add('playing');
+    }
+  }
+
+  // ========================================================
+  // 5. SECTION 3: STATISTICS NUMBER ANIMATION ON SCROLL
+  // ========================================================
+  const statsSection = document.getElementById('stats');
+  let statsAnimated = false;
+
+  function animateCounters() {
+    if (statsAnimated) return;
+    statsAnimated = true;
+
+    // Integer counters
+    const counters = document.querySelectorAll('.counter');
+    counters.forEach(counter => {
+      const target = parseInt(counter.getAttribute('data-target'), 10);
+      const duration = 1800; // ms
+      const startTime = performance.now();
+
+      function updateNumber(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        // Ease-out cubic
+        const easeProgress = 1 - Math.pow(1 - progress, 3);
+        const currentVal = Math.floor(easeProgress * target);
+
+        counter.textContent = currentVal.toLocaleString();
+
+        if (progress < 1) {
+          requestAnimationFrame(updateNumber);
+        } else {
+          counter.textContent = target.toLocaleString();
+        }
+      }
+
+      requestAnimationFrame(updateNumber);
+    });
+
+    // Float counter (e.g. 4.5)
+    const floatCounters = document.querySelectorAll('.counter-float');
+    floatCounters.forEach(counter => {
+      const target = parseFloat(counter.getAttribute('data-target'));
+      const duration = 1800;
+      const startTime = performance.now();
+
+      function updateFloat(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeProgress = 1 - Math.pow(1 - progress, 3);
+        const currentVal = (easeProgress * target).toFixed(1);
+
+        counter.textContent = currentVal;
+
+        if (progress < 1) {
+          requestAnimationFrame(updateFloat);
+        } else {
+          counter.textContent = target.toFixed(1);
+        }
+      }
+
+      requestAnimationFrame(updateFloat);
+    });
+  }
+
+  if (statsSection && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounters();
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    observer.observe(statsSection);
+  } else {
+    animateCounters();
+  }
+
+  // ========================================================
+  // 6. SECTION 5: YOUR SERVICES CAROUSEL
+  // ========================================================
+  const serviceWords = document.querySelectorAll('#services-rotating-word .rotating-word');
+  const serviceDescs = document.querySelectorAll('.services-descriptions-wrap .service-desc-item');
+  const serviceCards = document.querySelectorAll('.services-image-col .service-image-card');
+  const servicePrevBtn = document.getElementById('services-prev-btn');
+  const serviceNextBtn = document.getElementById('services-next-btn');
+
+  let currentServiceIndex = 0;
+  const totalServiceSlides = serviceWords.length;
+  let serviceTimer = null;
+
+  function showServiceSlide(index) {
+    if (index === currentServiceIndex && serviceWords[index].classList.contains('active')) return;
+
+    // Titles
+    serviceWords.forEach((word, i) => {
+      if (i === currentServiceIndex) {
+        word.classList.remove('active');
+        word.classList.add('exit-up');
+      } else {
+        word.classList.remove('active', 'exit-up');
+      }
+    });
+
+    // Images
+    serviceCards.forEach((card, i) => {
+      card.classList.toggle('active', i === index);
+    });
+
+    // Descriptions
+    serviceDescs.forEach((desc, i) => {
+      desc.classList.toggle('active', i === index);
+    });
+
+    setTimeout(() => {
+      serviceWords.forEach((word, i) => {
+        if (i === index) {
+          word.classList.remove('exit-up');
+          word.classList.add('active');
+        } else {
+          word.classList.remove('exit-up');
+        }
+      });
+    }, 50);
+
+    currentServiceIndex = index;
+  }
+
+  function nextService() {
+    const nextIdx = (currentServiceIndex + 1) % totalServiceSlides;
+    showServiceSlide(nextIdx);
+  }
+
+  function prevService() {
+    const prevIdx = (currentServiceIndex - 1 + totalServiceSlides) % totalServiceSlides;
+    showServiceSlide(prevIdx);
+  }
+
+  if (serviceNextBtn) serviceNextBtn.addEventListener('click', () => { resetServiceTimer(); nextService(); });
+  if (servicePrevBtn) servicePrevBtn.addEventListener('click', () => { resetServiceTimer(); prevService(); });
+
+  function startServiceTimer() {
+    serviceTimer = setInterval(nextService, 6000);
+  }
+
+  function resetServiceTimer() {
+    if (serviceTimer) clearInterval(serviceTimer);
+    startServiceTimer();
+  }
+
+  startServiceTimer();
+
+  const servicesSection = document.getElementById('services');
+  if (servicesSection) {
+    servicesSection.addEventListener('mouseenter', () => clearInterval(serviceTimer));
+    servicesSection.addEventListener('mouseleave', () => resetServiceTimer());
+  }
+
+  // ========================================================
+  // 7. SECTION 6: WHERE WE PLAY (12 TECH SECTORS)
+  // ========================================================
+  const wwpButtons = document.querySelectorAll('.wwp-button-grid .wwp-pill-btn');
+  const wwpSlides = document.querySelectorAll('.wwp-slide-stage .wwp-slide-item');
+  const wwpSelect = document.getElementById('wwp-mobile-select');
+
+  function selectWwpSector(index) {
+    const idx = parseInt(index, 10);
+
+    // Update buttons
+    wwpButtons.forEach((btn, i) => {
+      const isActive = i === idx;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', String(isActive));
+    });
+
+    // Update slides
+    wwpSlides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === idx);
+    });
+
+    // Sync mobile select
+    if (wwpSelect && wwpSelect.value !== String(idx)) {
+      wwpSelect.value = String(idx);
+    }
+  }
+
+  wwpButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = btn.getAttribute('data-index');
+      selectWwpSector(idx);
+    });
+  });
+
+  if (wwpSelect) {
+    wwpSelect.addEventListener('change', (e) => {
+      selectWwpSector(e.target.value);
+    });
+  }
+
+  // ========================================================
+  // 8. NEWSLETTER SUBSCRIPTION FORM HANDLING
+  // ========================================================
+  const newsletterForm = document.getElementById('newsletter-form');
+  const statusMsg = document.getElementById('newsletter-status');
+
+  if (newsletterForm) {
+    newsletterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const firstnameInput = document.getElementById('subscribe-firstname');
+      const emailInput = document.getElementById('subscribe-email');
+      const submitBtn = document.getElementById('subscribe-submit-btn');
+
+      const firstname = firstnameInput ? firstnameInput.value.trim() : '';
+      const email = emailInput ? emailInput.value.trim() : '';
+
+      if (!firstname || !email) {
+        if (statusMsg) {
+          statusMsg.textContent = 'Please fill out all required fields.';
+          statusMsg.className = 'form-status-msg error';
+        }
+        return;
+      }
+
+      // Basic email check
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (statusMsg) {
+          statusMsg.textContent = 'Please enter a valid email address.';
+          statusMsg.className = 'form-status-msg error';
+        }
+        return;
+      }
+
+      // Simulate submission
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+      }
+
+      setTimeout(() => {
+        if (statusMsg) {
+          statusMsg.textContent = 'Thank you for connecting with us! Welcome to our community.';
+          statusMsg.className = 'form-status-msg success';
+        }
+        newsletterForm.reset();
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submitted!';
+          setTimeout(() => {
+            submitBtn.textContent = 'Submit';
+          }, 3000);
+        }
+      }, 700);
+    });
+  }
+
+});
