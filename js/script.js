@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const pageSections = document.querySelectorAll('section[id]');
   if (navLinks.length > 0 && pageSections.length > 0) {
     const updateActiveNav = () => {
-      const scrollPos = window.scrollY + 100;
+      const scrollPos = window.scrollY + 85;
       pageSections.forEach(section => {
         const top = section.offsetTop;
         const height = section.offsetHeight;
@@ -367,11 +367,17 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ========================================================
-  // 6. SECTION 5: YOUR SERVICES CAROUSEL
+  // 6. SECTION 5: YOUR SERVICES CAROUSEL (SDKTECHOLDING)
   // ========================================================
-  const serviceWords = document.querySelectorAll('#services-rotating-word .rotating-word');
-  const serviceDescs = document.querySelectorAll('.services-descriptions-wrap .service-desc-item');
-  const serviceCards = document.querySelectorAll('.services-image-col .service-image-card');
+  const serviceWords = document.querySelectorAll(
+    '#services-title-wrapper .service-title-item, #services-rotating-word .rotating-word'
+  );
+  const serviceDescs = document.querySelectorAll(
+    '.services-descriptions-wrap .service-desc-item'
+  );
+  const serviceCards = document.querySelectorAll(
+    '.services-image-stage .service-image-card, .services-image-col .service-image-card'
+  );
   const servicePrevBtn = document.getElementById('services-prev-btn');
   const serviceNextBtn = document.getElementById('services-next-btn');
 
@@ -380,13 +386,16 @@ document.addEventListener('DOMContentLoaded', () => {
   let serviceTimer = null;
 
   function showServiceSlide(index) {
-    if (index === currentServiceIndex && serviceWords[index].classList.contains('active')) return;
+    if (index === currentServiceIndex && serviceWords[index] && serviceWords[index].classList.contains('active')) return;
 
     // Titles
     serviceWords.forEach((word, i) => {
       if (i === currentServiceIndex) {
         word.classList.remove('active');
         word.classList.add('exit-up');
+        setTimeout(() => {
+          word.classList.remove('exit-up');
+        }, 450);
       } else {
         word.classList.remove('active', 'exit-up');
       }
@@ -417,11 +426,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function nextService() {
+    if (totalServiceSlides === 0) return;
     const nextIdx = (currentServiceIndex + 1) % totalServiceSlides;
     showServiceSlide(nextIdx);
   }
 
   function prevService() {
+    if (totalServiceSlides === 0) return;
     const prevIdx = (currentServiceIndex - 1 + totalServiceSlides) % totalServiceSlides;
     showServiceSlide(prevIdx);
   }
@@ -430,7 +441,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (servicePrevBtn) servicePrevBtn.addEventListener('click', () => { resetServiceTimer(); prevService(); });
 
   function startServiceTimer() {
-    serviceTimer = setInterval(nextService, 6000);
+    if (totalServiceSlides > 0) {
+      serviceTimer = setInterval(nextService, 6000);
+    }
   }
 
   function resetServiceTimer() {
@@ -488,60 +501,354 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ========================================================
-  // 8. NEWSLETTER SUBSCRIPTION FORM HANDLING
+  // 8. EDITORIAL CATALOG FILTERING (PRODUCTS, SERVICES, SOLUTIONS)
+  // Exact Visual & Functional Behavior for Stone & Chalk Style Pages
   // ========================================================
-  const newsletterForm = document.getElementById('newsletter-form');
-  const statusMsg = document.getElementById('newsletter-status');
+  const filterBtns = document.querySelectorAll('.editorial-filter-grid button, .brush-button.filter-brush-btn, .editorial-brush-btn, .editorial-filter-btn');
+  const catalogItems = document.querySelectorAll('.editorial-card, .editorial-item');
 
-  if (newsletterForm) {
-    newsletterForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      
-      const firstnameInput = document.getElementById('subscribe-firstname');
-      const emailInput = document.getElementById('subscribe-email');
-      const submitBtn = document.getElementById('subscribe-submit-btn');
+  if (catalogItems.length > 0 && filterBtns.length > 0) {
+    let currentFilter = 'all';
 
-      const firstname = firstnameInput ? firstnameInput.value.trim() : '';
-      const email = emailInput ? emailInput.value.trim() : '';
+    function filterCatalog(targetFilter) {
+      currentFilter = targetFilter;
 
-      if (!firstname || !email) {
-        if (statusMsg) {
-          statusMsg.textContent = 'Please fill out all required fields.';
-          statusMsg.className = 'form-status-msg error';
-        }
-        return;
-      }
+      catalogItems.forEach(item => {
+        const rawCategories = item.getAttribute('data-categories') || '';
+        const cats = rawCategories.split(/[\s,]+/).map(c => c.trim().toLowerCase());
+        const matches = (currentFilter === 'all' || cats.includes(currentFilter.toLowerCase()));
 
-      // Basic email check
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        if (statusMsg) {
-          statusMsg.textContent = 'Please enter a valid email address.';
-          statusMsg.className = 'form-status-msg error';
-        }
-        return;
-      }
-
-      // Simulate submission
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Submitting...';
-      }
-
-      setTimeout(() => {
-        if (statusMsg) {
-          statusMsg.textContent = 'Thank you for connecting with us! Welcome to our community.';
-          statusMsg.className = 'form-status-msg success';
-        }
-        newsletterForm.reset();
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Submitted!';
+        if (matches) {
+          item.classList.remove('is-hidden');
+          item.classList.remove('hidden');
+          item.style.display = '';
+          requestAnimationFrame(() => {
+            item.style.opacity = '1';
+            item.style.transform = 'translateY(0)';
+          });
+        } else {
+          item.style.opacity = '0';
+          item.style.transform = 'translateY(10px)';
           setTimeout(() => {
-            submitBtn.textContent = 'Submit';
-          }, 3000);
+            const currentCats = (item.getAttribute('data-categories') || '').split(/[\s,]+/).map(c => c.trim().toLowerCase());
+            if (currentFilter !== 'all' && !currentCats.includes(currentFilter.toLowerCase())) {
+              item.classList.add('is-hidden');
+              item.classList.add('hidden');
+              item.style.display = 'none';
+            }
+          }, 220);
         }
-      }, 700);
+      });
+    }
+
+    // Set initial smooth transition styles
+    catalogItems.forEach(item => {
+      item.style.transition = 'opacity 0.25s ease, transform 0.25s ease, box-shadow 0.35s ease';
+      item.style.opacity = '1';
+      item.style.transform = 'translateY(0)';
+    });
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const category = btn.getAttribute('data-filter') || 'all';
+        if (category === currentFilter) return;
+
+        filterBtns.forEach(b => {
+          b.classList.remove('active');
+          b.classList.remove('primary');
+          b.setAttribute('aria-selected', 'false');
+        });
+
+        btn.classList.add('active');
+        btn.classList.add('primary');
+        btn.setAttribute('aria-selected', 'true');
+
+        filterCatalog(category);
+      });
+    });
+  }
+
+  // ========================================================
+  // 9. FOOTER BACK-TO-TOP BUTTON
+  // ========================================================
+  const backToTopBtn = document.getElementById('back-to-top-btn');
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+  }
+
+  // ========================================================
+  // 10. EDITORIAL CONTACT PAGE: FAQ ACCORDION
+  // ========================================================
+  const faqTriggers = document.querySelectorAll('.faq-row-trigger, .faq-minimal-trigger, .faq-trigger');
+  if (faqTriggers.length > 0) {
+    faqTriggers.forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-row-item, .faq-minimal-item, .contact-faq-item');
+        if (!item) return;
+
+        const isActive = item.classList.contains('is-active');
+        const panel = item.querySelector('.faq-row-panel, .faq-minimal-panel, .faq-panel');
+
+        // Toggle state
+        if (isActive) {
+          item.classList.remove('is-active');
+          trigger.setAttribute('aria-expanded', 'false');
+          if (panel) panel.style.maxHeight = null;
+        } else {
+          item.classList.add('is-active');
+          trigger.setAttribute('aria-expanded', 'true');
+          if (panel) {
+            panel.style.maxHeight = panel.scrollHeight + 40 + 'px';
+          }
+        }
+      });
+    });
+  }
+
+  // ========================================================
+  // 11. EDITORIAL CONTACT PAGE: ENQUIRY ROWS TO FORM SYNC
+  // ========================================================
+  const enquiryRows = document.querySelectorAll('.enquiry-row[data-service]');
+  const serviceSelect = document.getElementById('service-type');
+  if (enquiryRows.length > 0 && serviceSelect) {
+    enquiryRows.forEach(row => {
+      row.addEventListener('click', () => {
+        const serviceVal = row.getAttribute('data-service');
+        if (serviceVal) {
+          serviceSelect.value = serviceVal;
+        }
+      });
+    });
+  }
+
+  // ========================================================
+  // 12. EDITORIAL CONTACT PAGE: FORM HANDLER
+  // ========================================================
+  const contactForm = document.getElementById('editorial-contact-form');
+  const formFeedback = document.getElementById('form-feedback-message');
+  if (contactForm && formFeedback) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Basic client-side validation check
+      if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        return;
+      }
+
+      // Display polite success confirmation
+      formFeedback.style.display = 'block';
+      formFeedback.textContent = "Thank you for reaching out! Your message has been received. Our team will get back to you shortly.";
+
+      contactForm.reset();
+
+      // Scroll smoothly to confirmation message if needed
+      formFeedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
   }
 
 });
+
+// ========================================================
+// CENTRALIZED DKS CATALOG DATA STRUCTURES
+// ========================================================
+window.dksCatalog = {
+  products: [
+    {
+      id: "tryonnn-ai",
+      title: "TRYONNN AI",
+      category: "AI Product",
+      categories: ["ai-products", "industry-solutions"],
+      description: "AI-powered virtual try-on technology designed to create engaging digital shopping experiences.",
+      image: "assets/images/products/tryonnn-ai.jpg"
+    },
+    {
+      id: "voxy-ai",
+      title: "VOXY AI Agent",
+      category: "AI Assistant",
+      categories: ["ai-products", "automation", "productivity"],
+      description: "An AI-powered conversational agent designed to help businesses automate customer interactions and support.",
+      image: "assets/images/products/voxy-ai.jpg"
+    },
+    {
+      id: "getmore",
+      title: "GETMORE",
+      category: "Business Platform",
+      categories: ["business-software", "mobile-apps"],
+      description: "A digital platform designed to help businesses improve customer engagement, growth and operational efficiency.",
+      image: "assets/images/products/getmore.jpg"
+    },
+    {
+      id: "qpesto",
+      title: "QPESTO",
+      category: "Business Software",
+      categories: ["business-software", "enterprise", "productivity", "industry-solutions"],
+      description: "A technology solution designed to support streamlined business operations through modern digital workflows.",
+      image: "assets/images/products/qpesto.jpg"
+    },
+    {
+      id: "project-kango",
+      title: "PROJECT KANGO",
+      category: "Digital Platform",
+      categories: ["mobile-apps", "industry-solutions"],
+      description: "A technology platform built to support modern digital experiences and business processes.",
+      image: "assets/images/products/project-kango.jpg"
+    },
+    {
+      id: "qcleaner",
+      title: "QCLEANER CRM",
+      category: "CRM",
+      categories: ["crm", "automation", "business-software"],
+      description: "A customer relationship management solution designed to organize customer information, workflows and business interactions.",
+      image: "assets/images/products/qcleaner.jpg"
+    },
+    {
+      id: "attendpro",
+      title: "ATTENDPRO",
+      category: "Business Software",
+      categories: ["business-software", "enterprise", "productivity"],
+      description: "A digital attendance and workforce management solution for organizations.",
+      image: "assets/images/products/attendpro.jpg"
+    },
+    {
+      id: "police-pos",
+      title: "SRI LANKA POLICE POS",
+      category: "Enterprise Solution",
+      categories: ["enterprise", "industry-solutions"],
+      description: "A point-of-sale and operational software solution developed for organizational use.",
+      image: "assets/images/products/police-pos.jpg"
+    }
+  ],
+  services: [
+    {
+      id: "ai-automation",
+      title: "AI Automation",
+      category: "AI & Automation",
+      categories: ["ai-automation", "enterprise"],
+      description: "Automate repetitive business workflows and connect intelligent AI capabilities with real business processes.",
+      image: "assets/images/services/ai-automation.jpg"
+    },
+    {
+      id: "mobile-development",
+      title: "Mobile App Development",
+      category: "Software Development",
+      categories: ["software-development", "mobile"],
+      description: "Design and develop modern mobile applications focused on usability, performance and business value.",
+      image: "assets/images/services/mobile-development.jpg"
+    },
+    {
+      id: "custom-ai-assistants",
+      title: "Custom AI Assistants",
+      category: "AI Solutions",
+      categories: ["ai-automation", "software-development"],
+      description: "Build intelligent AI assistants that help businesses automate communication, information retrieval and customer support.",
+      image: "assets/images/services/custom-ai-assistants.jpg"
+    },
+    {
+      id: "web-development",
+      title: "Web Development",
+      category: "Software Development",
+      categories: ["software-development", "web"],
+      description: "Build modern, responsive and scalable web applications tailored to specific business requirements.",
+      image: "assets/images/services/web-development.jpg"
+    },
+    {
+      id: "enterprise-software",
+      title: "Enterprise Software",
+      category: "Enterprise",
+      categories: ["enterprise", "software-development"],
+      description: "Develop scalable software platforms that support complex business operations and organizational workflows.",
+      image: "assets/images/services/enterprise-software.jpg"
+    },
+    {
+      id: "social-marketing",
+      title: "Social Marketing",
+      category: "Marketing",
+      categories: ["marketing", "creative"],
+      description: "Create digital marketing experiences that help businesses strengthen their online presence and customer engagement.",
+      image: "assets/images/services/social-marketing.jpg"
+    },
+    {
+      id: "graphic-photography",
+      title: "Graphic & Photography",
+      category: "Creative",
+      categories: ["creative", "marketing"],
+      description: "Professional creative services for branding, visual communication, photography and digital content.",
+      image: "assets/images/services/graphic-photography.jpg"
+    },
+    {
+      id: "bpo-kpo",
+      title: "BPO / KPO Services",
+      category: "Business Services",
+      categories: ["bpo-kpo", "enterprise"],
+      description: "Technology-enabled business process and knowledge process services designed to support growing organizations.",
+      image: "assets/images/services/bpo-kpo-services.jpg"
+    }
+  ],
+  solutions: [
+    {
+      id: "sol-ai-automation",
+      title: "AI & Automation",
+      category: "AI Solutions",
+      categories: ["ai-automation", "enterprise"],
+      description: "Intelligent automation solutions that help businesses reduce repetitive work and improve operational efficiency.",
+      image: "assets/images/solutions/ai-automation.jpg"
+    },
+    {
+      id: "sol-business-software",
+      title: "Business Software",
+      category: "Business Solutions",
+      categories: ["business-software", "enterprise"],
+      description: "Purpose-built software solutions designed around real business processes and operational requirements.",
+      image: "assets/images/solutions/business-software.jpg"
+    },
+    {
+      id: "sol-enterprise",
+      title: "Enterprise Solutions",
+      category: "Enterprise",
+      categories: ["enterprise", "business-software"],
+      description: "Scalable technology solutions for organizations with complex workflows, users, data and operational requirements.",
+      image: "assets/images/solutions/enterprise-solutions.jpg"
+    },
+    {
+      id: "sol-digital-products",
+      title: "Digital Products",
+      category: "Digital",
+      categories: ["digital-products", "web", "mobile"],
+      description: "Modern digital products that combine thoughtful user experiences with reliable technology.",
+      image: "assets/images/solutions/digital-products.jpg"
+    },
+    {
+      id: "sol-web-applications",
+      title: "Web Applications",
+      category: "Web",
+      categories: ["web", "digital-products"],
+      description: "Scalable web applications designed to support business operations, customer experiences and digital services.",
+      image: "assets/images/solutions/web-applications.jpg"
+    },
+    {
+      id: "sol-mobile-applications",
+      title: "Mobile Applications",
+      category: "Mobile",
+      categories: ["mobile", "digital-products"],
+      description: "Modern mobile experiences designed around usability, performance and real-world business needs.",
+      image: "assets/images/solutions/mobile-applications.jpg"
+    },
+    {
+      id: "sol-custom-software",
+      title: "Custom Software",
+      category: "Software",
+      categories: ["custom-software", "enterprise"],
+      description: "Custom-built software solutions designed specifically around unique business requirements.",
+      image: "assets/images/solutions/custom-software.jpg"
+    }
+  ]
+};
+

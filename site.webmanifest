@@ -1,0 +1,17 @@
+{
+  "name": "sdktecholding",
+  "short_name": "sdktecholding",
+  "description": "Building modern software, enterprise platforms and AI-powered digital products from Sri Lanka.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#6D20C9",
+  "icons": [
+    {
+      "src": "assets/images/logos/logo.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
