@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="srv-mob" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3934A8"/>
+      <stop offset="60%" stop-color="#1D70B8"/>
+      <stop offset="100%" stop-color="#22B3B8"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#srv-mob)"/>
+  <!-- Mobile App Development Graphic -->
+  <g transform="translate(180, 40)">
+    <!-- Device 1 -->
+    <rect x="0" y="20" width="130" height="230" rx="18" fill="#0C1D2F" stroke="#FFFFFF" stroke-width="2.5"/>
+    <rect x="8" y="44" width="114" height="185" rx="10" fill="#183656"/>
+    <circle cx="65" cy="32" r="3" fill="#8CEBF0"/>
+    <circle cx="65" cy="90" r="22" fill="#22B3B8"/>
+    <rect x="25" y="130" width="80" height="10" rx="4" fill="#FFFFFF"/>
+    <rect x="35" y="150" width="60" height="8" rx="4" fill="#00FFE0"/>
+
+    <!-- Device 2 (Shifted overlay) -->
+    <rect x="90" y="0" width="140" height="250" rx="20" fill="#0E122A" stroke="#00FFE0" stroke-width="3" filter="drop-shadow(0 8px 16px rgba(0,0,0,0.4))"/>
+    <rect x="10" y="46" width="120" height="190" rx="10" fill="#252D5A" transform="translate(90, 0)"/>
+    <circle cx="160" cy="22" r="3" fill="#FFFFFF"/>
+    <!-- UI components on phone -->
+    <rect x="108" y="60" width="104" height="34" rx="6" fill="#A434FF"/>
+    <rect x="108" y="104" width="48" height="48" rx="6" fill="#00FFE0"/>
+    <rect x="164" y="104" width="48" height="48" rx="6" fill="#FF5CB8"/>
+    <rect x="108" y="162" width="104" height="60" rx="6" fill="#181D3E"/>
+  </g>
+  <text x="50" y="345" font-family="'Poppins', sans-serif" font-weight="800" font-size="26" fill="#FFFFFF">MOBILE APP DEVELOPMENT</text>
+  <text x="50" y="370" font-family="'Space Mono', monospace" font-size="12" fill="#8CEBF0" letter-spacing="1">IOS · ANDROID · FLUTTER · REACT NATIVE</text>
+</svg>

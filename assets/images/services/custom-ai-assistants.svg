@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="srv-assist" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141E30"/>
+      <stop offset="100%" stop-color="#243B55"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#srv-assist)"/>
+  <!-- AI Assistant Terminal UI & Floating Chat Hologram -->
+  <g transform="translate(80, 50)">
+    <rect x="0" y="0" width="440" height="230" rx="14" fill="#0A0E17" stroke="#A434FF" stroke-width="2"/>
+    <rect x="0" y="0" width="440" height="38" rx="14" fill="#151C2C"/>
+    <circle cx="24" cy="19" r="5" fill="#FF5C5C"/>
+    <circle cx="40" cy="19" r="5" fill="#FFBD2E"/>
+    <circle cx="56" cy="19" r="5" fill="#27C93F"/>
+    <text x="80" y="24" font-family="'Space Mono', monospace" font-size="11" fill="#C575FF">agent_executor.py // RAG-Enhanced Bot</text>
+
+    <!-- Query Box -->
+    <rect x="25" y="55" width="280" height="42" rx="8" fill="#1C263A"/>
+    <text x="40" y="80" font-family="'Poppins', sans-serif" font-size="11" fill="#FFFFFF">How can we optimize our supply chain?</text>
+
+    <!-- Response Box with AI Badge -->
+    <g transform="translate(60, 110)">
+      <rect x="0" y="0" width="340" height="75" rx="8" fill="#2A1647" stroke="#A434FF" stroke-width="1.5"/>
+      <circle cx="25" cy="25" r="12" fill="#A434FF"/>
+      <text x="21" y="30" font-family="'Poppins', sans-serif" font-weight="800" font-size="12" fill="#FFFFFF">AI</text>
+      <text x="48" y="28" font-family="'Poppins', sans-serif" font-size="11" fill="#FFFFFF">Identified 3 bottlenecks in logistics:</text>
+      <text x="48" y="46" font-family="'Space Mono', monospace" font-size="10" fill="#00FFE0">1. Automated dispatch routing (+24% efficiency)</text>
+      <text x="48" y="62" font-family="'Space Mono', monospace" font-size="10" fill="#00FFE0">2. Predictive stock reorder integration</text>
+    </g>
+  </g>
+  <text x="50" y="345" font-family="'Poppins', sans-serif" font-weight="800" font-size="26" fill="#FFFFFF">CUSTOM AI ASSISTANTS</text>
+  <text x="50" y="370" font-family="'Space Mono', monospace" font-size="12" fill="#C575FF" letter-spacing="1">FINE-TUNED MODELS · MULTI-AGENT SYSTEMS · RAG</text>
+</svg>

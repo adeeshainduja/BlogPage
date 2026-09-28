@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="sol-dig" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22B3B8"/>
+      <stop offset="100%" stop-color="#3934A8"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#sol-dig)"/>
+  <g transform="translate(120, 50)">
+    <rect x="0" y="0" width="360" height="230" rx="14" fill="#0C152B" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="180" cy="90" r="45" fill="#22B3B8"/>
+    <path d="M165 75 L195 90 L165 105 Z" fill="#0C152B"/>
+    <g transform="translate(40, 150)">
+      <rect x="0" y="0" width="280" height="40" rx="8" fill="#1C2D54"/>
+      <text x="140" y="25" font-family="'Poppins', sans-serif" font-weight="700" font-size="12" fill="#FFFFFF" text-anchor="middle">Product Incubation to Market Fit</text>
+    </g>
+  </g>
+  <text x="50" y="345" font-family="'Poppins', sans-serif" font-weight="800" font-size="26" fill="#FFFFFF">DIGITAL PRODUCTS ACCELERATION</text>
+  <text x="50" y="370" font-family="'Space Mono', monospace" font-size="12" fill="#8CEBF0" letter-spacing="1">DISCOVERY · RAPID MVP · MONETIZATION FRAMEWORK</text>
+</svg>

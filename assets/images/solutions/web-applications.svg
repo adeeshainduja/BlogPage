@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="sol-webapp" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A154B"/>
+      <stop offset="100%" stop-color="#A434FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#sol-webapp)"/>
+  <g transform="translate(100, 50)">
+    <rect x="0" y="0" width="400" height="230" rx="14" fill="#1C051E" stroke="#C575FF" stroke-width="2"/>
+    <rect x="20" y="30" width="360" height="35" rx="6" fill="#2E0A32"/>
+    <circle cx="40" cy="47" r="5" fill="#FF5C5C"/>
+    <circle cx="56" cy="47" r="5" fill="#FFBD2E"/>
+    <circle cx="72" cy="47" r="5" fill="#27C93F"/>
+    
+    <g transform="translate(20, 80)">
+      <rect x="0" y="0" width="170" height="120" rx="8" fill="#360C3B"/>
+      <circle cx="40" cy="40" r="18" fill="#A434FF"/>
+      <rect x="70" y="32" width="80" height="10" rx="3" fill="#FFFFFF"/>
+      <rect x="70" y="48" width="50" height="8" rx="3" fill="#00FFE0"/>
+
+      <rect x="190" y="0" width="170" height="120" rx="8" fill="#360C3B"/>
+      <circle cx="230" cy="40" r="18" fill="#00FFE0"/>
+      <rect x="260" y="32" width="80" height="10" rx="3" fill="#FFFFFF"/>
+      <rect x="260" y="48" width="50" height="8" rx="3" fill="#A434FF"/>
+    </g>
+  </g>
+  <text x="50" y="345" font-family="'Poppins', sans-serif" font-weight="800" font-size="26" fill="#FFFFFF">WEB APPLICATIONS</text>
+  <text x="50" y="370" font-family="'Space Mono', monospace" font-size="12" fill="#E7D4FF" letter-spacing="1">MODERN FULL-STACK WEB APPS · JAMSTACK &amp; MICRO-FRONTENDS</text>
+</svg>

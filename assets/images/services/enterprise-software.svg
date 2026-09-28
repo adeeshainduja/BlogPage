@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="srv-ent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F2027"/>
+      <stop offset="50%" stop-color="#203A43"/>
+      <stop offset="100%" stop-color="#2C5364"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#srv-ent)"/>
+  <g transform="translate(80, 50)">
+    <rect x="0" y="0" width="440" height="230" rx="14" fill="#0C151F" stroke="#22B3B8" stroke-width="2"/>
+    <!-- Enterprise Server Racks / Data Center -->
+    <g transform="translate(30, 30)">
+      <rect x="0" y="0" width="110" height="170" rx="8" fill="#152636" stroke="#22B3B8" stroke-width="1"/>
+      <line x1="10" y1="35" x2="100" y2="35" stroke="#22B3B8" stroke-width="1.5"/>
+      <line x1="10" y1="70" x2="100" y2="70" stroke="#22B3B8" stroke-width="1.5"/>
+      <line x1="10" y1="105" x2="100" y2="105" stroke="#22B3B8" stroke-width="1.5"/>
+      <line x1="10" y1="140" x2="100" y2="140" stroke="#22B3B8" stroke-width="1.5"/>
+      <circle cx="25" cy="20" r="3" fill="#00FFE0"/>
+      <circle cx="25" cy="55" r="3" fill="#00FFE0"/>
+      <circle cx="25" cy="90" r="3" fill="#00FFE0"/>
+      <circle cx="25" cy="125" r="3" fill="#00FFE0"/>
+    </g>
+
+    <!-- Cloud Topology Nodes -->
+    <g transform="translate(170, 40)">
+      <circle cx="120" cy="70" r="45" fill="#1C384F" stroke="#00FFE0" stroke-width="2"/>
+      <text x="120" y="74" font-family="'Poppins', sans-serif" font-weight="700" font-size="12" fill="#FFFFFF" text-anchor="middle">CLOUD CORE</text>
+      
+      <circle cx="30" cy="30" r="20" fill="#203A43" stroke="#A434FF" stroke-width="1.5"/>
+      <circle cx="210" cy="30" r="20" fill="#203A43" stroke="#A434FF" stroke-width="1.5"/>
+      <circle cx="30" cy="120" r="20" fill="#203A43" stroke="#A434FF" stroke-width="1.5"/>
+      <circle cx="210" cy="120" r="20" fill="#203A43" stroke="#A434FF" stroke-width="1.5"/>
+
+      <line x1="48" y1="42" x2="85" y2="58" stroke="#00FFE0" stroke-width="1.5"/>
+      <line x1="192" y1="42" x2="155" y2="58" stroke="#00FFE0" stroke-width="1.5"/>
+      <line x1="48" y1="108" x2="85" y2="82" stroke="#00FFE0" stroke-width="1.5"/>
+      <line x1="192" y1="108" x2="155" y2="82" stroke="#00FFE0" stroke-width="1.5"/>
+    </g>
+  </g>
+  <text x="50" y="345" font-family="'Poppins', sans-serif" font-weight="800" font-size="26" fill="#FFFFFF">ENTERPRISE SOFTWARE</text>
+  <text x="50" y="370" font-family="'Space Mono', monospace" font-size="12" fill="#8CEBF0" letter-spacing="1">ERP · CLOUD ARCHITECTURE · MICROSERVICES · GOV-TECH</text>
+</svg>

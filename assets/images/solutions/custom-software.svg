@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="sol-cust" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D0B5A"/>
+      <stop offset="100%" stop-color="#E0407B"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#sol-cust)"/>
+  <g transform="translate(100, 50)">
+    <rect x="0" y="0" width="400" height="230" rx="14" fill="#1A0734" stroke="#FFE27A" stroke-width="2"/>
+    <g transform="translate(30, 30)">
+      <text x="0" y="20" font-family="'Space Mono', monospace" font-size="12" fill="#EBB036">&lt;CustomArchitect /&gt;</text>
+      <text x="0" y="45" font-family="'Space Mono', monospace" font-size="11" fill="#FFFFFF">const engine = new BespokePlatform({</text>
+      <text x="20" y="65" font-family="'Space Mono', monospace" font-size="11" fill="#FF5CB8">scalability: 'unlimited',</text>
+      <text x="20" y="85" font-family="'Space Mono', monospace" font-size="11" fill="#00FFE0">security: 'zero-trust',</text>
+      <text x="20" y="105" font-family="'Space Mono', monospace" font-size="11" fill="#FFE27A">aiAssisted: true</text>
+      <text x="0" y="125" font-family="'Space Mono', monospace" font-size="11" fill="#FFFFFF">});</text>
+    </g>
+    <rect x="260" y="140" width="115" height="35" rx="17" fill="#E0407B"/>
+    <text x="317" y="162" font-family="'Poppins', sans-serif" font-weight="700" font-size="10" fill="#FFFFFF" text-anchor="middle">BUILD BESPOKE</text>
+  </g>
+  <text x="50" y="345" font-family="'Poppins', sans-serif" font-weight="800" font-size="26" fill="#FFFFFF">CUSTOM SOFTWARE ENGINEERING</text>
+  <text x="50" y="370" font-family="'Space Mono', monospace" font-size="12" fill="#FFD0F5" letter-spacing="1">TAILOR-MADE ALGORITHMS &amp; HIGH-PERFORMANCE BACKENDS</text>
+</svg>

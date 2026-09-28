@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="sol-ent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141E30"/>
+      <stop offset="100%" stop-color="#243B55"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#sol-ent)"/>
+  <g transform="translate(100, 50)">
+    <rect x="0" y="0" width="400" height="230" rx="14" fill="#0C131F" stroke="#00FFE0" stroke-width="2"/>
+    <g transform="translate(40, 30)">
+      <polygon points="160,20 280,80 160,140 40,80" fill="#1C2E46" stroke="#00FFE0" stroke-width="1.5"/>
+      <polygon points="160,60 280,120 160,180 40,120" fill="#152438" stroke="#A434FF" stroke-width="1.5"/>
+      <polygon points="160,100 280,160 160,220 40,160" fill="#0E1928" stroke="#3934A8" stroke-width="1.5"/>
+      <circle cx="160" cy="80" r="8" fill="#00FFE0"/>
+      <circle cx="160" cy="120" r="8" fill="#A434FF"/>
+      <circle cx="160" cy="160" r="8" fill="#FFFFFF"/>
+    </g>
+  </g>
+  <text x="50" y="345" font-family="'Poppins', sans-serif" font-weight="800" font-size="26" fill="#FFFFFF">ENTERPRISE SOLUTIONS</text>
+  <text x="50" y="370" font-family="'Space Mono', monospace" font-size="12" fill="#8CEBF0" letter-spacing="1">HIGH-AVAILABILITY CLUSTERS · SECURE DATA FABRIC</text>
+</svg>

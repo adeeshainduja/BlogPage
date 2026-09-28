@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="p-getmore" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0407B"/>
+      <stop offset="100%" stop-color="#3934A8"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#p-getmore)"/>
+  <!-- UI Mockup of GETMORE Customer Growth & Mobile Platform -->
+  <g transform="translate(60, 45)">
+    <!-- Mobile device frame centered -->
+    <rect x="150" y="0" width="180" height="310" rx="24" fill="#0E0D1B" stroke="#FFFFFF" stroke-width="3"/>
+    <circle cx="240" cy="18" r="4" fill="#333333"/>
+    
+    <!-- Mobile Screen UI -->
+    <rect x="160" y="32" width="160" height="260" rx="16" fill="#1B1736"/>
+    <rect x="172" y="46" width="136" height="40" rx="8" fill="#E0407B"/>
+    <text x="184" y="66" font-family="'Poppins', sans-serif" font-weight="800" font-size="12" fill="#FFFFFF">GETMORE</text>
+    <text x="184" y="78" font-family="'Space Mono', monospace" font-size="8" fill="#FFE2ED">Growth Engine</text>
+
+    <!-- Metrics -->
+    <rect x="172" y="96" width="64" height="48" rx="6" fill="#2B2554"/>
+    <text x="180" y="114" font-family="'Space Mono', monospace" font-size="8" fill="#E7D4FF">SALES</text>
+    <text x="180" y="134" font-family="'Poppins', sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">+240%</text>
+
+    <rect x="244" y="96" width="64" height="48" rx="6" fill="#2B2554"/>
+    <text x="252" y="114" font-family="'Space Mono', monospace" font-size="8" fill="#E7D4FF">REACH</text>
+    <text x="252" y="134" font-family="'Poppins', sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">89.4K</text>
+
+    <!-- Bar chart on mobile -->
+    <g transform="translate(172, 160)">
+      <rect x="0" y="40" width="16" height="30" rx="3" fill="#A434FF"/>
+      <rect x="24" y="25" width="16" height="45" rx="3" fill="#A434FF"/>
+      <rect x="48" y="15" width="16" height="55" rx="3" fill="#E0407B"/>
+      <rect x="72" y="30" width="16" height="40" rx="3" fill="#A434FF"/>
+      <rect x="96" y="5" width="16" height="65" rx="3" fill="#00FFE0"/>
+      <rect x="120" y="0" width="16" height="70" rx="3" fill="#E0407B"/>
+    </g>
+
+    <rect x="172" y="250" width="136" height="30" rx="15" fill="#E0407B"/>
+    <text x="240" y="270" font-family="'Poppins', sans-serif" font-weight="700" font-size="10" fill="#FFFFFF" text-anchor="middle">LAUNCH CAMPAIGN</text>
+  </g>
+</svg>

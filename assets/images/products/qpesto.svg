@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="p-qpesto" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A154B"/>
+      <stop offset="100%" stop-color="#6D20C9"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#p-qpesto)"/>
+  <!-- UI Mockup of QPESTO Workflow Streamlining & Automation -->
+  <g transform="translate(60, 45)">
+    <rect x="0" y="0" width="480" height="300" rx="16" fill="#1C061E" stroke="#EBB036" stroke-width="2"/>
+    <rect x="0" y="0" width="480" height="42" rx="16" fill="#2E0C32"/>
+    <circle cx="28" cy="21" r="5" fill="#FF5C5C"/>
+    <circle cx="46" cy="21" r="5" fill="#FFBD2E"/>
+    <circle cx="64" cy="21" r="5" fill="#27C93F"/>
+    <text x="90" y="26" font-family="'Space Mono', monospace" font-size="12" fill="#EBB036">QPESTO // Automated Business Pipeline</text>
+
+    <!-- Node-based Workflow diagram -->
+    <g transform="translate(30, 70)">
+      <!-- Node 1 -->
+      <rect x="0" y="30" width="100" height="60" rx="8" fill="#3D1342" stroke="#EBB036" stroke-width="1.5"/>
+      <text x="12" y="55" font-family="'Poppins', sans-serif" font-weight="700" font-size="11" fill="#FFFFFF">Trigger</text>
+      <text x="12" y="72" font-family="'Space Mono', monospace" font-size="8" fill="#EBB036">Order Recv</text>
+
+      <line x1="100" y1="60" x2="150" y2="60" stroke="#EBB036" stroke-width="2" stroke-dasharray="3 3"/>
+
+      <!-- Node 2 -->
+      <rect x="150" y="10" width="120" height="100" rx="8" fill="#3D1342" stroke="#A434FF" stroke-width="1.5"/>
+      <text x="162" y="35" font-family="'Poppins', sans-serif" font-weight="700" font-size="11" fill="#FFFFFF">AI Process</text>
+      <text x="162" y="52" font-family="'Space Mono', monospace" font-size="8" fill="#C575FF">Verify Invoice</text>
+      <text x="162" y="70" font-family="'Space Mono', monospace" font-size="8" fill="#C575FF">Sync Stock</text>
+      <text x="162" y="88" font-family="'Space Mono', monospace" font-size="8" fill="#00FFE0">Success: 99.8%</text>
+
+      <line x1="270" y1="60" x2="320" y2="60" stroke="#00FFE0" stroke-width="2"/>
+
+      <!-- Node 3 -->
+      <rect x="320" y="30" width="100" height="60" rx="8" fill="#3D1342" stroke="#00FFE0" stroke-width="1.5"/>
+      <text x="332" y="55" font-family="'Poppins', sans-serif" font-weight="700" font-size="11" fill="#FFFFFF">Dispatch</text>
+      <text x="332" y="72" font-family="'Space Mono', monospace" font-size="8" fill="#00FFE0">Automated</text>
+    </g>
+
+    <!-- Metrics footer -->
+    <rect x="30" y="210" width="420" height="60" rx="8" fill="#280C2C"/>
+    <text x="50" y="246" font-family="'Poppins', sans-serif" font-weight="700" font-size="13" fill="#FFFFFF">Daily Tasks Processed: 450,000+</text>
+  </g>
+</svg>

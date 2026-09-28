@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="srv-graph" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141E30"/>
+      <stop offset="50%" stop-color="#833ab4"/>
+      <stop offset="100%" stop-color="#fd1d1d"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#srv-graph)"/>
+  <g transform="translate(140, 50)">
+    <!-- Camera Aperture & Creative Canvas -->
+    <circle cx="160" cy="110" r="80" fill="#0C0A17" stroke="#FFE27A" stroke-width="3"/>
+    <circle cx="160" cy="110" r="50" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="6 4"/>
+    <circle cx="160" cy="110" r="26" fill="#A434FF"/>
+    <polygon points="160,88 175,115 145,115" fill="#FFE27A"/>
+
+    <!-- Focus crosshairs -->
+    <path d="M110 60 H90 V80 M210 60 H230 V80 M110 160 H90 V140 M210 160 H230 V140" stroke="#00FFE0" stroke-width="3"/>
+
+    <!-- Color palette swatches -->
+    <g transform="translate(40, 205)">
+      <circle cx="30" cy="15" r="14" fill="#A434FF"/>
+      <circle cx="70" cy="15" r="14" fill="#EBB036"/>
+      <circle cx="110" cy="15" r="14" fill="#00D2D3"/>
+      <circle cx="150" cy="15" r="14" fill="#E0407B"/>
+      <circle cx="190" cy="15" r="14" fill="#FFFFFF"/>
+    </g>
+  </g>
+  <text x="50" y="345" font-family="'Poppins', sans-serif" font-weight="800" font-size="26" fill="#FFFFFF">GRAPHIC &amp; BRAND PHOTOGRAPHY</text>
+  <text x="50" y="370" font-family="'Space Mono', monospace" font-size="12" fill="#FFE27A" letter-spacing="1">VISUAL IDENTITY · 3D PRODUCT SHOOTS · EDITORIAL DESIGN</text>
+</svg>

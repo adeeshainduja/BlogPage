@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="sol-mobapp" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D70B8"/>
+      <stop offset="100%" stop-color="#3934A8"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#sol-mobapp)"/>
+  <g transform="translate(180, 50)">
+    <rect x="0" y="0" width="240" height="230" rx="20" fill="#0E1B2C" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="15" y="25" width="210" height="180" rx="10" fill="#182E49"/>
+    <circle cx="120" cy="70" r="30" fill="#00FFE0"/>
+    <rect x="50" y="120" width="140" height="14" rx="4" fill="#FFFFFF"/>
+    <rect x="70" y="145" width="100" height="10" rx="4" fill="#A434FF"/>
+  </g>
+  <text x="50" y="345" font-family="'Poppins', sans-serif" font-weight="800" font-size="26" fill="#FFFFFF">MOBILE APPLICATIONS</text>
+  <text x="50" y="370" font-family="'Space Mono', monospace" font-size="12" fill="#8CEBF0" letter-spacing="1">NATIVE &amp; CROSS-PLATFORM MOBILE ECOSYSTEMS</text>
+</svg>

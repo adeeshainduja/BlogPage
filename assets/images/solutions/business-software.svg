@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="sol-biz" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EBB036"/>
+      <stop offset="100%" stop-color="#D43AA5"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#sol-biz)"/>
+  <g transform="translate(100, 50)">
+    <rect x="0" y="0" width="400" height="230" rx="14" fill="#200B1A" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="25" y="30" width="160" height="80" rx="8" fill="#3D1334"/>
+    <text x="40" y="55" font-family="'Space Mono', monospace" font-size="10" fill="#EBB036">CASHFLOW OPS</text>
+    <text x="40" y="85" font-family="'Poppins', sans-serif" font-weight="800" font-size="20" fill="#FFFFFF">$8.4M</text>
+
+    <rect x="215" y="30" width="160" height="80" rx="8" fill="#3D1334"/>
+    <text x="230" y="55" font-family="'Space Mono', monospace" font-size="10" fill="#00FFE0">ACTIVE WORKFLOWS</text>
+    <text x="230" y="85" font-family="'Poppins', sans-serif" font-weight="800" font-size="20" fill="#FFFFFF">1,240</text>
+
+    <rect x="25" y="130" width="350" height="70" rx="8" fill="#581C4B"/>
+    <text x="45" y="160" font-family="'Poppins', sans-serif" font-weight="700" font-size="12" fill="#FFFFFF">Integrated Financial &amp; Inventory Suite</text>
+    <text x="45" y="180" font-family="'Space Mono', monospace" font-size="10" fill="#FFE27A">Multi-currency · Real-time GST / VAT Compliance</text>
+  </g>
+  <text x="50" y="345" font-family="'Poppins', sans-serif" font-weight="800" font-size="26" fill="#FFFFFF">BUSINESS SOFTWARE SOLUTIONS</text>
+  <text x="50" y="370" font-family="'Space Mono', monospace" font-size="12" fill="#FFE27A" letter-spacing="1">MODERN SAAS · OPERATIONS ENGINE · WORKFLOW EFFICIENCY</text>
+</svg>

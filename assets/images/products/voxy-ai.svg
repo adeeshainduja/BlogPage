@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="p-voxy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F2027"/>
+      <stop offset="100%" stop-color="#2C5364"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#p-voxy)"/>
+  <!-- UI Mockup of VOXY AI Agent -->
+  <g transform="translate(60, 45)">
+    <rect x="0" y="0" width="480" height="300" rx="16" fill="#0C151D" stroke="#00FFE0" stroke-width="2"/>
+    <rect x="0" y="0" width="480" height="42" rx="16" fill="#172735"/>
+    <circle cx="28" cy="21" r="5" fill="#FF5C5C"/>
+    <circle cx="46" cy="21" r="5" fill="#FFBD2E"/>
+    <circle cx="64" cy="21" r="5" fill="#27C93F"/>
+    <text x="90" y="26" font-family="'Space Mono', monospace" font-size="12" fill="#00FFE0">VOXY AI AGENT // Autonomous Audio &amp; Chat</text>
+
+    <!-- Soundwave Visualization -->
+    <g transform="translate(30, 65)">
+      <rect width="420" height="75" rx="8" fill="#12202C"/>
+      <path d="M20 38 Q35 10 50 38 T80 38 T110 38 T140 10 T170 65 T200 15 T230 55 T260 25 T290 48 T320 38 T350 38 T380 38 T400 38" fill="none" stroke="#A434FF" stroke-width="3"/>
+      <path d="M20 38 Q35 25 50 38 T80 38 T110 38 T140 25 T170 50 T200 25 T230 45 T260 30 T290 42 T320 38 T350 38 T380 38 T400 38" fill="none" stroke="#00FFE0" stroke-width="2"/>
+    </g>
+
+    <!-- Chat bubbles -->
+    <g transform="translate(30, 160)">
+      <rect x="0" y="0" width="280" height="46" rx="12" fill="#203648"/>
+      <text x="16" y="22" font-family="'Poppins', sans-serif" font-size="11" fill="#FFFFFF">How can I assist with your customer query?</text>
+      <text x="16" y="36" font-family="'Space Mono', monospace" font-size="9" fill="#00FFE0">VOXY AI · Realtime Voice Synthesis</text>
+
+      <g transform="translate(140, 56)">
+        <rect x="0" y="0" width="280" height="46" rx="12" fill="#A434FF"/>
+        <text x="16" y="28" font-family="'Poppins', sans-serif" font-size="11" fill="#FFFFFF">Schedule meeting with our tech architect.</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="srv-ai" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4B0B7F"/>
+      <stop offset="60%" stop-color="#6C16B3"/>
+      <stop offset="100%" stop-color="#A434FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#srv-ai)"/>
+  <!-- AI Neural Network & Robotics Automation Motif -->
+  <g transform="translate(80, 50)">
+    <circle cx="220" cy="150" r="110" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="6 3" opacity="0.4"/>
+    <circle cx="220" cy="150" r="70" fill="#2D0B5A" stroke="#00FFE0" stroke-width="2"/>
+    <circle cx="220" cy="150" r="30" fill="#A434FF"/>
+    <circle cx="220" cy="150" r="10" fill="#FFFFFF"/>
+    
+    <!-- Outer Orbit Nodes -->
+    <g stroke="#FFFFFF" stroke-width="2">
+      <line x1="220" y1="80" x2="220" y2="40"/>
+      <circle cx="220" cy="35" r="8" fill="#00FFE0"/>
+
+      <line x1="280" y1="185" x2="330" y2="215"/>
+      <circle cx="335" cy="218" r="8" fill="#FF5CB8"/>
+
+      <line x1="160" y1="185" x2="110" y2="215"/>
+      <circle cx="105" cy="218" r="8" fill="#EBB036"/>
+
+      <line x1="150" y1="150" x2="90" y2="150"/>
+      <circle cx="85" cy="150" r="8" fill="#00FFE0"/>
+
+      <line x1="290" y1="150" x2="350" y2="150"/>
+      <circle cx="355" cy="150" r="8" fill="#FF5CB8"/>
+    </g>
+
+    <!-- Hand-drawn thought doodle on top -->
+    <path d="M70 30 C90 10, 140 10, 160 30 C180 15, 230 15, 240 35" stroke="#FFE2ED" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+  <text x="50" y="350" font-family="'Poppins', sans-serif" font-weight="800" font-size="26" fill="#FFFFFF">AI &amp; WORKFLOW AUTOMATION</text>
+  <text x="50" y="375" font-family="'Space Mono', monospace" font-size="12" fill="#E7D4FF" letter-spacing="1">INTELLIGENT AGENTS · RPA · LLM INTEGRATION</text>
+</svg>

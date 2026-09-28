@@ -852,3 +852,342 @@ window.dksCatalog = {
   ]
 };
 
+
+
+/**
+ * sdktecholding - Interactive Scripts (js/script.js)
+ * High-performance, vanilla JavaScript powering all dynamic modules across all pages.
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  /* ==========================================================================
+     1. Sticky Navigation & Scroll Spy
+     ========================================================================== */
+  const siteHeader = document.getElementById('site-header');
+  const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 30) {
+      siteHeader?.classList.add('scrolled');
+    } else {
+      siteHeader?.classList.remove('scrolled');
+    }
+  }, { passive: true });
+
+  // Mobile drawer toggle
+  if (mobileNavToggle && mobileDrawer) {
+    mobileNavToggle.addEventListener('click', () => {
+      const isOpen = mobileDrawer.classList.toggle('is-open');
+      mobileNavToggle.classList.toggle('is-active', isOpen);
+      mobileNavToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    // Close on clicking links
+    mobileDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('is-open');
+        mobileNavToggle.classList.remove('is-active');
+        mobileNavToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileDrawer.classList.contains('is-open')) {
+        mobileDrawer.classList.remove('is-open');
+        mobileNavToggle.classList.remove('is-active');
+        mobileNavToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  /* ==========================================================================
+     2. Hero Audience Rotator (#hero)
+     ========================================================================== */
+  const rotatorWords = document.querySelectorAll('.hero-rotator-word');
+  const heroSlideImgs = document.querySelectorAll('.hero-slide-img');
+  const btnPrev = document.getElementById('hero-rotator-prev');
+  const btnNext = document.getElementById('hero-rotator-next');
+  const heroViewport = document.querySelector('.hero-rotator-viewport');
+
+  if (rotatorWords.length > 0 && heroSlideImgs.length > 0) {
+    let currentIndex = 0;
+    const totalWords = rotatorWords.length;
+    let rotatorInterval = null;
+
+    function setHeroSlide(index, direction = 'next') {
+      const prevIndex = currentIndex;
+      currentIndex = (index + totalWords) % totalWords;
+
+      rotatorWords.forEach((word, i) => {
+        if (i === prevIndex) {
+          word.classList.remove('active');
+          word.classList.add(direction === 'next' ? 'exit-up' : '');
+          setTimeout(() => word.classList.remove('exit-up'), 500);
+        } else if (i === currentIndex) {
+          word.classList.add('active');
+        } else {
+          word.classList.remove('active', 'exit-up');
+        }
+      });
+
+      heroSlideImgs.forEach((img, i) => {
+        img.classList.toggle('active', i === currentIndex);
+      });
+    }
+
+    function startRotator() {
+      stopRotator();
+      rotatorInterval = setInterval(() => {
+        setHeroSlide(currentIndex + 1, 'next');
+      }, 5000);
+    }
+
+    function stopRotator() {
+      if (rotatorInterval) {
+        clearInterval(rotatorInterval);
+        rotatorInterval = null;
+      }
+    }
+
+    btnNext?.addEventListener('click', () => {
+      setHeroSlide(currentIndex + 1, 'next');
+      startRotator();
+    });
+
+    btnPrev?.addEventListener('click', () => {
+      setHeroSlide(currentIndex - 1, 'prev');
+      startRotator();
+    });
+
+    heroViewport?.addEventListener('mouseenter', stopRotator);
+    heroViewport?.addEventListener('mouseleave', startRotator);
+
+    startRotator();
+  }
+
+  /* ==========================================================================
+     3. Video Showcase Play / Pause Toggle (#video-section)
+     ========================================================================== */
+  const videoControlBtn = document.getElementById('video-toggle-btn');
+  const showcaseVideo = document.getElementById('showcase-video');
+
+  if (videoControlBtn && showcaseVideo) {
+    videoControlBtn.addEventListener('click', () => {
+      if (showcaseVideo.paused) {
+        showcaseVideo.play();
+        videoControlBtn.setAttribute('title', 'Pause Video');
+      } else {
+        showcaseVideo.pause();
+        videoControlBtn.setAttribute('title', 'Play Video');
+      }
+    });
+  }
+
+  /* ==========================================================================
+     4. Key Stats Counter Animation (#stats)
+     ========================================================================== */
+  const statMetrics = document.querySelectorAll('.stat-metric[data-target]');
+  if (statMetrics.length > 0) {
+    const statsObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.getAttribute('data-target'), 10) || 0;
+          const suffix = el.getAttribute('data-suffix') || '';
+          let count = 0;
+          const duration = 1600;
+          const stepTime = Math.max(20, Math.floor(duration / target));
+
+          const timer = setInterval(() => {
+            count += Math.ceil(target / (duration / stepTime));
+            if (count >= target) {
+              el.textContent = target + suffix;
+              clearInterval(timer);
+            } else {
+              el.textContent = count + suffix;
+            }
+          }, stepTime);
+
+          observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    statMetrics.forEach(m => statsObserver.observe(m));
+  }
+
+  /* ==========================================================================
+     5. Services Interactive Rotator (#services)
+     ========================================================================== */
+  const serviceNavPills = document.querySelectorAll('.service-nav-pill');
+  const serviceSlideImgs = document.querySelectorAll('.service-slide-img');
+
+  if (serviceNavPills.length > 0 && serviceSlideImgs.length > 0) {
+    let serviceIndex = 0;
+    let serviceInterval = null;
+
+    function activateService(index) {
+      serviceIndex = index;
+      serviceNavPills.forEach((pill, i) => pill.classList.toggle('active', i === index));
+      serviceSlideImgs.forEach((img, i) => img.classList.toggle('active', i === index));
+    }
+
+    serviceNavPills.forEach((pill, index) => {
+      pill.addEventListener('click', () => {
+        activateService(index);
+        startServiceTimer();
+      });
+    });
+
+    function startServiceTimer() {
+      clearInterval(serviceInterval);
+      serviceInterval = setInterval(() => {
+        const next = (serviceIndex + 1) % serviceNavPills.length;
+        activateService(next);
+      }, 6000);
+    }
+
+    startServiceTimer();
+  }
+
+  /* ==========================================================================
+     6. Where We Play Sector Switcher (#where-we-play)
+     ========================================================================== */
+  const playPillBtns = document.querySelectorAll('.play-pill-btn');
+  const playDisplayImg = document.getElementById('play-display-image');
+
+  if (playPillBtns.length > 0 && playDisplayImg) {
+    playPillBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        playPillBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const sectorImg = btn.getAttribute('data-img');
+        if (sectorImg) {
+          playDisplayImg.style.opacity = '0.3';
+          setTimeout(() => {
+            playDisplayImg.src = sectorImg;
+            playDisplayImg.style.opacity = '1';
+          }, 150);
+        }
+      });
+    });
+  }
+
+  /* ==========================================================================
+     7. Live Catalog Filter Engine (Products, Services, Solutions)
+     ========================================================================== */
+  const filterPills = document.querySelectorAll('.brush-pill[data-filter]');
+  const catalogCards = document.querySelectorAll('.editorial-card');
+
+  if (filterPills.length > 0 && catalogCards.length > 0) {
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        // Toggle active button state
+        filterPills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+
+        const filterValue = pill.getAttribute('data-filter')?.toLowerCase();
+
+        catalogCards.forEach(card => {
+          const cardCategories = card.getAttribute('data-categories')?.toLowerCase() || '';
+          
+          if (filterValue === 'all' || cardCategories.includes(filterValue)) {
+            card.classList.remove('is-hidden');
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(12px)';
+            setTimeout(() => {
+              card.style.opacity = '1';
+              card.style.transform = 'translateY(0)';
+            }, 60);
+          } else {
+            card.classList.add('is-hidden');
+          }
+        });
+      });
+    });
+  }
+
+  /* ==========================================================================
+     8. Contact Enquiry Row Linker & Auto-Fill
+     ========================================================================== */
+  const enquiryRows = document.querySelectorAll('.enquiry-row-item[data-service]');
+  const serviceTypeSelect = document.getElementById('service-type');
+  const contactForm = document.getElementById('site-contact-form');
+  const formFeedback = document.getElementById('form-feedback-message');
+
+  if (enquiryRows.length > 0 && serviceTypeSelect) {
+    enquiryRows.forEach(row => {
+      row.addEventListener('click', () => {
+        const targetService = row.getAttribute('data-service');
+        if (targetService) {
+          serviceTypeSelect.value = targetService;
+          contactForm?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          serviceTypeSelect.focus();
+        }
+      });
+    });
+  }
+
+  // Contact Form Submission Handler
+  if (contactForm && formFeedback) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      if (contactForm.checkValidity()) {
+        const firstName = document.getElementById('first-name')?.value || 'Friend';
+        formFeedback.textContent = `Thank you, ${firstName}! Your enquiry has been received. A senior technology specialist from sdktecholding will connect with you within 24 hours.`;
+        formFeedback.className = 'form-feedback success';
+        contactForm.reset();
+        formFeedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+  }
+
+  /* ==========================================================================
+     9. FAQ Accordion Expansion
+     ========================================================================== */
+  const faqItems = document.querySelectorAll('.faq-item');
+
+  faqItems.forEach(item => {
+    const trigger = item.querySelector('.faq-trigger');
+    const panel = item.querySelector('.faq-panel');
+
+    trigger?.addEventListener('click', () => {
+      const isActive = item.classList.contains('is-active');
+
+      // Close other accordions
+      faqItems.forEach(other => {
+        if (other !== item) {
+          other.classList.remove('is-active');
+          const otherPanel = other.querySelector('.faq-panel');
+          if (otherPanel) otherPanel.style.maxHeight = null;
+        }
+      });
+
+      // Toggle current
+      if (isActive) {
+        item.classList.remove('is-active');
+        if (panel) panel.style.maxHeight = null;
+      } else {
+        item.classList.add('is-active');
+        if (panel) panel.style.maxHeight = (panel.scrollHeight + 30) + 'px';
+      }
+    });
+  });
+
+  /* ==========================================================================
+     10. Back to Top Smooth Scroll
+     ========================================================================== */
+  const backToTopBtn = document.getElementById('back-to-top-btn');
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+});
