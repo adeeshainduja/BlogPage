@@ -117,47 +117,51 @@
 
 <body class="home-page">
 
-  <!-- ========================================================
-       TOP HEADER & PASTEL NAVIGATION BAR
-  ======================================================== -->
-  <header id="site-header" class="site-header">
-    <div class="header-inner">
+  <!-- ==========================================================================
+       Normal Clean Sticky Top Bar (Matches Contact Page)
+       ========================================================================== -->
+  <header id="site-header">
+    <div class="container header-container">
+      <a href="index.html" class="header-brand" aria-label="SDK IT Solutions Home">
+        <img src="assets/images/logos/logo.svg" alt="SDK IT Solutions" width="84" height="42">
+      </a>
 
-      <!-- Left: Logo -->
-      <div class="header-logo-wrap">
-        <a href="#hero" class="header-logo-link" aria-label="SDK IT Solutions Home">
-          <img src="assets/images/logos/logo.png" alt="SDK IT Solutions" class="header-logo-img logo" width="96"
-            height="48" fetchpriority="high" decoding="async">
-        </a>
-      </div>
-
-      <!-- Center: Webpage Section Navigation -->
-      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
-        <ul class="nav-links-list">
-          <li><a href="#hero" class="nav-link active">We support</a></li>
-          <li><a href="products/products.html" class="nav-link">Products</a></li>
-          <li><a href="services/services.html" class="nav-link">Services</a></li>
-          <li><a href="solutions/solutions.html" class="nav-link">Solutions</a></li>
-          <li><a href="contact/contact.html" class="nav-link">Contact Us</a></li>
+      <!-- Center Navigation Links -->
+      <nav class="main-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li class="nav-item active"><a href="#hero">We support</a></li>
+          <li class="nav-item"><a href="products/products.html">Products</a></li>
+          <li class="nav-item"><a href="services/services.html">Services</a></li>
+          <li class="nav-item"><a href="solutions/solutions.html">Solutions</a></li>
+          <li class="nav-item"><a href="contact/contact.html">Contact Us</a></li>
         </ul>
       </nav>
 
-      <!-- Right: Action Button & Mobile Toggle -->
-      <div class="header-right">
-        <a href="contact/contact.html" class="nav-contact-btn" aria-label="Contact sdktecholding">Contact Us</a>
-        <button id="mobile-nav-toggle" class="mobile-menu-toggle" aria-label="Toggle navigation menu"
-          aria-expanded="false" aria-controls="primary-nav">
-          <svg class="hamburger-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
+      <!-- Right Header Controls -->
+      <div class="header-actions">
+        <a href="contact/contact.html" class="chalk-button header-cta">Get in Touch</a>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
       </div>
-
     </div>
   </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <ul class="mobile-nav-links">
+      <li class="active"><a href="#hero">We support</a></li>
+      <li><a href="products/products.html">Products</a></li>
+      <li><a href="services/services.html">Services</a></li>
+      <li><a href="solutions/solutions.html">Solutions</a></li>
+      <li><a href="contact/contact.html">Contact Us</a></li>
+    </ul>
+    <div class="mobile-drawer-cta">
+      <a href="contact/contact.html" class="chalk-button" style="width: 100%;">Get in Touch</a>
+    </div>
+  </div>
 
   <main>
     <!-- ========================================================
@@ -2216,128 +2220,87 @@
     </section>
   </main>
 
-  <!-- ========================================================
-       SITE FOOTER
-  ======================================================== -->
-  <div id="contact"></div>
-  <footer id="site-footer" class="site-footer">
-    <div class="footer-inner">
-
-      <!-- Top Brand Area: DKS Logo & Positioning Statement -->
-      <div class="footer-brand-area">
-        <a href="#hero" class="footer-brand-logo-link" aria-label="SDK IT Solutions Home">
-          <img src="assets/images/logos/logo-white.svg" alt="SDK IT Solutions" class="footer-brand-logo" width="104" height="52"
-            loading="lazy" decoding="async">
-        </a>
-        <p class="footer-brand-desc">
-          Building modern software, enterprise platforms and AI-powered digital products from Sri Lanka.
-        </p>
-      </div>
-
-      <div class="footer-divider-top" role="separator"></div>
-
-      <!-- 5-Column Navigation Grid -->
-      <nav class="footer-nav-grid" aria-label="Footer Navigation">
-
-        <!-- Column 1: ABOUT -->
-        <div class="footer-col">
-          <h2 class="footer-col-title">ABOUT</h2>
-          <ul class="footer-col-links">
-            <li><a href="#about">About Us</a></li>
-            <li><a href="products/products.html">Our Products</a></li>
-            <li><a href="services/services.html">Our Services</a></li>
-            <li><a href="solutions/solutions.html">Our Solutions</a></li>
-            <li><a href="contact/contact.html">Contact Us</a></li>
-          </ul>
-        </div>
-
-        <!-- Column 2: PRODUCTS -->
-        <div class="footer-col">
-          <h2 class="footer-col-title">PRODUCTS</h2>
-          <ul class="footer-col-links">
-            <li><a href="products/products.html">TRYONNN AI</a></li>
-            <li><a href="products/products.html">VOXY AI Agent</a></li>
-            <li><a href="products/products.html">GETMORE</a></li>
-            <li><a href="products/products.html">QPESTO</a></li>
-            <li><a href="products/products.html">PROJECT KANGO</a></li>
-            <li><a href="products/products.html">QCLEANER CRM</a></li>
-            <li><a href="products/products.html">ATTENDPRO</a></li>
-            <li><a href="products/products.html">SRI LANKA POLICE POS</a></li>
-          </ul>
-        </div>
-
-        <!-- Column 3: SERVICES -->
-        <div class="footer-col">
-          <h2 class="footer-col-title">SERVICES</h2>
-          <ul class="footer-col-links">
-            <li><a href="services/services.html">AI Automation</a></li>
-            <li><a href="services/services.html">Mobile App Development</a></li>
-            <li><a href="services/services.html">Custom AI Assistants</a></li>
-            <li><a href="services/services.html">Web Development</a></li>
-            <li><a href="services/services.html">Enterprise Software</a></li>
-            <li><a href="services/services.html">Social Marketing</a></li>
-            <li><a href="services/services.html">Graphic &amp; Photography</a></li>
-            <li><a href="services/services.html">BPO / KPO Services</a></li>
-          </ul>
-        </div>
-
-        <!-- Column 4: SOLUTIONS -->
-        <div class="footer-col">
-          <h2 class="footer-col-title">SOLUTIONS</h2>
-          <ul class="footer-col-links">
-            <li><a href="solutions/solutions.html">AI &amp; Automation</a></li>
-            <li><a href="solutions/solutions.html">Business Software</a></li>
-            <li><a href="solutions/solutions.html">Enterprise Solutions</a></li>
-            <li><a href="solutions/solutions.html">Digital Products</a></li>
-            <li><a href="solutions/solutions.html">Web Applications</a></li>
-            <li><a href="solutions/solutions.html">Mobile Applications</a></li>
-            <li><a href="solutions/solutions.html">Custom Software</a></li>
-          </ul>
-        </div>
-
-        <!-- Column 5: CONTACT -->
-        <div class="footer-col footer-col-contact">
-          <h2 class="footer-col-title">CONTACT</h2>
-          <div class="footer-contact-details">
-            <p class="contact-company-name">sdktecholding</p>
-            <address class="contact-address">
-              329/1/A High Level Rd,<br>
-              Pannipitiya 10230,<br>
-              Sri Lanka
-            </address>
-            <div class="contact-methods">
-              <p class="contact-method-item">
-                <a href="tel:0112279424" class="contact-link" aria-label="Phone 011 227 9424">011 227 9424</a>
-              </p>
-              <p class="contact-method-item">
-                <a href="mailto:info@sdktechnoholdings.com" class="contact-link"
-                  aria-label="Email info@sdktechnoholdings.com">info@sdktechnoholdings.com</a>
-              </p>
-            </div>
+  <!-- ==========================================================================
+       Footer: 5-Column Editorial Footer (Matches Contact Page)
+       ========================================================================== -->
+  <footer id="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        
+        <div class="footer-brand-col">
+          <img src="assets/images/logos/logo-white.svg" alt="SDK IT Solutions" class="footer-logo" width="88" height="44">
+          <p class="footer-tagline">
+            Building modern software, enterprise platforms and AI-powered digital products from Sri Lanka.
+          </p>
+          <div class="footer-address">
+            <p><strong>Headquarters:</strong> 329/1/A High Level Rd, Pannipitiya 10230, Sri Lanka</p>
+            <p><strong>Phone:</strong> <a href="tel:+94112279424">+94 11 227 9424</a> / 011 227 9424</p>
+            <p><strong>Email:</strong> <a href="mailto:info@sdktechnoholdings.com">info@sdktechnoholdings.com</a></p>
           </div>
         </div>
 
-      </nav>
+        <div class="footer-nav-grid">
+          <div>
+            <h4 class="footer-col-title">About</h4>
+            <ul class="footer-links">
+              <li><a href="#hero">We support</a></li>
+              <li><a href="products/products.html">Our Products</a></li>
+              <li><a href="services/services.html">Our Services</a></li>
+              <li><a href="solutions/solutions.html">Our Solutions</a></li>
+              <li><a href="contact/contact.html">Contact Us</a></li>
+            </ul>
+          </div>
 
-      <!-- Bottom Horizontal Divider -->
-      <div class="footer-bottom-divider" role="separator"></div>
+          <div>
+            <h4 class="footer-col-title">Products</h4>
+            <ul class="footer-links">
+              <li><a href="products/products.html">TRYONNN AI</a></li>
+              <li><a href="products/products.html">VOXY AI Agent</a></li>
+              <li><a href="products/products.html">GETMORE</a></li>
+              <li><a href="products/products.html">QPESTO</a></li>
+              <li><a href="products/products.html">PROJECT KANGO</a></li>
+              <li><a href="products/products.html">QCLEANER CRM</a></li>
+              <li><a href="products/products.html">ATTENDPRO</a></li>
+              <li><a href="products/products.html">SRI LANKA POLICE POS</a></li>
+            </ul>
+          </div>
 
-      <!-- Bottom Bar: Copyright & Back To Top -->
-      <div class="footer-bottom-bar">
-        <p class="copyright-text">© 2026 sdktecholding. All rights reserved.</p>
+          <div>
+            <h4 class="footer-col-title">Services</h4>
+            <ul class="footer-links">
+              <li><a href="services/services.html">AI Automation</a></li>
+              <li><a href="services/services.html">Mobile App Development</a></li>
+              <li><a href="services/services.html">Custom AI Assistants</a></li>
+              <li><a href="services/services.html">Web Development</a></li>
+              <li><a href="services/services.html">Enterprise Software</a></li>
+              <li><a href="services/services.html">Social Marketing</a></li>
+              <li><a href="services/services.html">Graphic &amp; Photography</a></li>
+              <li><a href="services/services.html">BPO / KPO Services</a></li>
+            </ul>
+          </div>
 
-        <div class="footer-bottom-actions">
-          <button id="back-to-top-btn" class="footer-back-to-top" aria-label="Scroll back to top">
-            <span>Back to top</span>
-            <svg class="back-to-top-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="12" y1="19" x2="12" y2="5"></line>
-              <polyline points="5 12 12 5 19 12"></polyline>
-            </svg>
-          </button>
+          <div>
+            <h4 class="footer-col-title">Solutions</h4>
+            <ul class="footer-links">
+              <li><a href="solutions/solutions.html">AI &amp; Automation</a></li>
+              <li><a href="solutions/solutions.html">Business Software</a></li>
+              <li><a href="solutions/solutions.html">Enterprise Solutions</a></li>
+              <li><a href="solutions/solutions.html">Digital Products</a></li>
+              <li><a href="solutions/solutions.html">Web Applications</a></li>
+              <li><a href="solutions/solutions.html">Mobile Applications</a></li>
+              <li><a href="solutions/solutions.html">Custom Software</a></li>
+            </ul>
+          </div>
         </div>
       </div>
 
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 sdktecholding (DKS Techno Holdings). All rights reserved.</p>
+        <button id="back-to-top-btn" class="back-to-top" aria-label="Scroll back to top">
+          <span>Back to top</span>
+          <span>↑</span>
+        </button>
+      </div>
     </div>
   </footer>
 
